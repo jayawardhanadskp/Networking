@@ -38,7 +38,7 @@ export const interview: InterviewQA[] = [
     answer: `A core banking system is the **central, real-time system** that manages customers, accounts — savings, current, fixed deposits, loans — and all transactions, and keeps the general ledger. Every channel — branches, ATMs, Internet and mobile banking, cards and payment systems — connects to it, so customers see the same balance everywhere. It also runs end-of-day batch processing.
 
 Because the whole bank depends on it, the infrastructure behind it needs **high availability, clustering, a DR site with replication, strong security, careful change management** (especially around EOD) and continuous monitoring.`,
-    tips: ['Do NOT guess which CBS product NSB uses. Speak in general terms.'],
+    tips: ['Do NOT guess which CBS product a specific bank uses. Speak in general terms.'],
   },
   {
     type: 'technical',

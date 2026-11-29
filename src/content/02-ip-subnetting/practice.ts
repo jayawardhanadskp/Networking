@@ -191,7 +191,7 @@ Migration is usually done with **dual stack** — running both at the same time.
 - **WAN links**: a separate block, e.g. 10.255.0.0/16, cut into /30 or /31.
 
 Benefits: easy to read ("10.100.25.x = branch 25"), **route summarisation** per region, simpler firewall rules (e.g. "all branches = 10.100.0.0/15"), and room for growth. I would document everything in an **IPAM** tool.`,
-    tips: ['Use "for example" — do not claim this is NSB\'s real plan.', 'Mention summarisation, security zones and documentation (IPAM).'],
+    tips: ['Use "for example" — do not claim this is any real bank\'s plan.', 'Mention summarisation, security zones and documentation (IPAM).'],
   },
   {
     type: 'scenario',

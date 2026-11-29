@@ -1,6 +1,6 @@
 /**
  * Data for the System Integration visuals.
- * General industry picture only — NOT a description of NSB's real systems or vendors.
+ * General industry picture only — NOT a description of any specific bank's systems or vendors.
  */
 import type { SequenceSpec, Tone } from '../types';
 

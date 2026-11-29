@@ -1,9 +1,9 @@
 import type { Section } from '../types';
 
 /*
- * General industry awareness only. Nothing here describes NSB's real systems,
+ * General industry awareness only. Nothing here describes any specific bank's systems,
  * vendors or architecture. Check official sources (bank, LankaPay, CBSL websites)
- * before quoting specific facts in the interview.
+ * before quoting specific facts.
  */
 
 export const sections: Section[] = [
@@ -292,7 +292,7 @@ Lesson from history: the **2016 Bangladesh Bank heist** — attackers compromise
 
 **High-value payments** settle through the **RTGS** system operated by the **Central Bank of Sri Lanka (CBSL)**, which is also the regulator of payment systems and banks.
 
-⚠️ This is general awareness. Services and names change — check **LankaPay's and CBSL's official websites** before the interview, and do not claim details about how any specific bank connects.`,
+⚠️ This is general awareness. Services and names change — check **LankaPay's and CBSL's official websites** before quoting them, and do not claim details about how any specific bank connects.`,
     visuals: [
       {
         kind: 'topology',

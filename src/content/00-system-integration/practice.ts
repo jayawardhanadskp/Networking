@@ -86,7 +86,7 @@ As an integration administrator I would expect to:
 - Keep **documentation** and runbooks up to date.
 
 My development background helps because I have **built and consumed REST APIs** myself, so I understand both sides of an interface.`,
-    tips: ['Do not name NSB\'s actual products or vendors — say "a typical bank".', 'End with the bridge to your API experience.'],
+    tips: ['Speak in general terms — say "a typical bank" rather than naming a specific bank\'s products.', 'End with the bridge to your API experience.'],
   },
   {
     type: 'technical',

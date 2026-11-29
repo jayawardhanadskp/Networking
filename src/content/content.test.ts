@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { modules } from './index';
 import type { MCQ, VisualSpec } from './types';
 import { customVisualIds } from './visualIds';
-import { roleModuleId } from './plan';
 import { mtiDigits, mtiExamples } from './visual-data/integrationData';
 
 function checkMcq(q: MCQ, where: string) {
@@ -86,13 +85,11 @@ describe('content integrity', () => {
     }
   });
 
-  describe('role module (System Integration)', () => {
-    const role = modules.find((m) => m.id === roleModuleId)!;
+  describe('System integration module', () => {
+    const role = modules.find((m) => m.id === 'system-integration')!;
 
-    it('exists, is first and is marked priority', () => {
+    it('exists', () => {
       expect(role).toBeDefined();
-      expect(modules[0].id).toBe(roleModuleId);
-      expect(role.priority).toBe(true);
     });
 
     it('has 8 sections, 30 quiz questions, 25 flashcards and 25 interview questions', () => {
@@ -133,10 +130,5 @@ describe('content integrity', () => {
         expect(mtiDigits[3].values[mti[3]], mti).toBeDefined();
       }
     });
-  });
-
-  it('HR module has the "Why are you suited to this role" answer', () => {
-    const hr = modules.find((m) => m.id === 'hr')!;
-    expect(hr.interview.some((x) => /why are you suited to this role/i.test(x.q))).toBe(true);
   });
 });

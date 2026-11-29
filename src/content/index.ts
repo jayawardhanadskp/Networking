@@ -4,8 +4,8 @@
  * To add a module:
  *   1. Create a folder in src/content/ (copy an existing one, e.g. 01-networking).
  *   2. Import it below and add it to the `rawModules` array.
- * Nothing else needs to change: dashboard, quiz, flashcards, search, interview bank
- * and mock interview all read from this list.
+ * Nothing else needs to change: dashboard, quiz, flashcards, search, Q&A bank
+ * and timed practice all read from this list.
  */
 import type { InterviewQA, MCQ, Module } from './types';
 import { hashId } from '../lib/random';
@@ -23,10 +23,8 @@ import operations from './09-operations-dr';
 import database from './10-database';
 import banking from './11-banking-it';
 import java from './12-java';
-import hr from './13-hr';
 
 const rawModules: Module[] = [
-  systemIntegration, // role module — top priority, shown first
   networking,
   ipSubnetting,
   switchingRouting,
@@ -38,8 +36,8 @@ const rawModules: Module[] = [
   operations,
   database,
   banking,
+  systemIntegration,
   java,
-  hr,
 ];
 
 /** Fill in stable ids (hash of the text) so progress survives re-ordering. */

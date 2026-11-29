@@ -27,10 +27,10 @@ export interface Flashcard {
 export interface InterviewQA {
   id?: string;
   q: string;
-  /** Model answer (markdown-lite). For HR questions this is an editable template. */
+  /** Model answer (markdown-lite). */
   answer: string;
   tips?: string[];
-  type: 'technical' | 'scenario' | 'hr';
+  type: 'technical' | 'scenario';
 }
 
 /* ---------------- Visual specs (data-driven diagrams) ---------------- */
@@ -142,7 +142,7 @@ export interface Section {
   visuals: VisualSpec[];
   /** "Bank example" box. */
   bank: string;
-  /** "Remember for the interview" box: 2–3 points. */
+  /** "Remember" box: 2–3 points. */
   remember: string[];
   /** 2–3 quick-check questions shown at the end of the section. */
   check: MCQ[];
@@ -154,8 +154,6 @@ export interface Module {
   short: string;
   emoji: string;
   tone: Tone;
-  /** Shown first and badged "Top priority" on the dashboard (the confirmed role module). */
-  priority?: boolean;
   sections: Section[];
   quiz: MCQ[];
   flashcards: Flashcard[];

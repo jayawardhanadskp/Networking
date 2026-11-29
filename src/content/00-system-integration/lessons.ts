@@ -1,9 +1,9 @@
 import type { Section } from '../types';
 
 /*
- * ROLE MODULE: Junior Executive (Administrator – System Integration) – Grade IV.
- * General industry knowledge only. Nothing here describes NSB's real systems, products
- * or vendors. Product names (WSO2, MuleSoft, IBM MQ, Kafka…) are industry examples.
+ * System integration in banking.
+ * General industry knowledge only. Nothing here describes any specific bank's systems,
+ * products or vendors. Product names (WSO2, MuleSoft, IBM MQ, Kafka…) are industry examples.
  */
 
 export const sections: Section[] = [
