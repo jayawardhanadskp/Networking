@@ -15,7 +15,7 @@ const nav = [
   { to: '/', label: 'Home', icon: '🏠', match: (p: string[]) => p.length === 0 || p[0] === 'm' },
   { to: '/subnet', label: 'Subnet', icon: '🧮', match: (p: string[]) => p[0] === 'subnet' },
   { to: '/interview', label: 'Q&A', icon: '💬', match: (p: string[]) => p[0] === 'interview' },
-  { to: '/mock', label: 'Mock', icon: '🎤', match: (p: string[]) => p[0] === 'mock' },
+  { to: '/mock', label: 'Timed', icon: '⏱️', match: (p: string[]) => p[0] === 'mock' },
   { to: '/search', label: 'Search', icon: '🔍', match: (p: string[]) => p[0] === 'search' },
 ];
 
@@ -47,7 +47,7 @@ export default function App() {
         <div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-4">
           <Link to="/" className="flex items-center gap-2 font-extrabold text-slate-900 dark:text-white">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm text-white">IT</span>
-            <span className="text-[15px] leading-tight">NSB Interview Prep</span>
+            <span className="text-[15px] leading-tight">IT & Networking Practice</span>
           </Link>
           <nav className="ml-auto hidden items-center gap-1 md:flex">
             {nav.map((n) => (

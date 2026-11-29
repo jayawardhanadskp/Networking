@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { loadJSON, saveJSON } from './storage';
 import type { Module } from '../content/types';
 
-const KEY = 'nsbprep-progress-v1';
+const KEY = 'itprep-progress-v1';
+const OLD_KEY = 'nsbprep-progress-v1'; // pre-rename key, read once so progress is kept
 
 export interface Progress {
   /** `${moduleId}/${sectionId}` → completed */
@@ -15,7 +16,7 @@ export interface Progress {
   wrong: Record<string, number>;
   /** `${moduleId}/${cardId}` → status */
   cards: Record<string, 'know' | 'review'>;
-  /** `${moduleId}/${qaId}` → self rating 1–5 from mock interviews */
+  /** `${moduleId}/${qaId}` → self rating 1–5 from timed practice */
   ratings: Record<string, number>;
   /** `${moduleId}/${qaId}` → user's own edited answer */
   myAnswers: Record<string, string>;
@@ -46,7 +47,7 @@ interface Ctx {
 const ProgressContext = createContext<Ctx | null>(null);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [p, setP] = useState<Progress>(() => loadJSON(KEY, empty));
+  const [p, setP] = useState<Progress>(() => loadJSON(KEY, loadJSON(OLD_KEY, empty)));
   useEffect(() => saveJSON(KEY, p), [p]);
 
   const update = useCallback((fn: (p: Progress) => Progress) => setP(fn), []);
