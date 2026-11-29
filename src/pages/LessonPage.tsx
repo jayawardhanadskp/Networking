@@ -64,7 +64,7 @@ export function LessonPage({ moduleId, index }: { moduleId: string; index: numbe
       </div>
 
       <div className="my-4 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 dark:border-amber-500/30 dark:bg-amber-500/10">
-        <div className="mb-1.5 text-[11px] font-bold tracking-wide text-amber-700 uppercase dark:text-amber-300">⭐ Remember for the interview</div>
+        <div className="mb-1.5 text-[11px] font-bold tracking-wide text-amber-700 uppercase dark:text-amber-300">⭐ Remember</div>
         <ul className="space-y-1.5">
           {sec.remember.map((r, i) => (
             <li key={i} className="flex gap-2">

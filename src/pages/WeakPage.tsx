@@ -45,7 +45,7 @@ export function WeakPage() {
 
       {lowMock.length > 0 && (
         <section>
-          <h2 className="mb-2 text-[15px] font-bold">🎤 Interview questions you rated 1–2</h2>
+          <h2 className="mb-2 text-[15px] font-bold">⏱️ Q&A questions you rated 1–2</h2>
           <Card>
             <ul className="space-y-1.5 text-[14px]">
               {lowMock.map((x) => (

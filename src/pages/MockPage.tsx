@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { allInterview, type InterviewRef } from '../content';
 import { useProgress } from '../lib/progress';
-import { pickMock, ROLE_SHARE, type MockMix } from '../lib/mock';
-import { roleModuleId } from '../content/plan';
+import { pickMock, type MockMix } from '../lib/mock';
 import { inline } from '../components/Md';
 import { AnswerBlock } from '../components/AnswerBlock';
 import { Btn, Card, PageHeader } from '../components/ui';
@@ -10,7 +9,7 @@ import { Btn, Card, PageHeader } from '../components/ui';
 const SECONDS = 120;
 
 function pick(count: number, mix: MockMix): InterviewRef[] {
-  return pickMock(allInterview, count, mix, roleModuleId);
+  return pickMock(allInterview, count, mix);
 }
 
 export function MockPage() {
@@ -22,7 +21,7 @@ export function MockPage() {
   const [running, setRunning] = useState(false);
   const [scores, setScores] = useState<Record<string, number>>({});
   const [count, setCount] = useState(8);
-  const [mix, setMix] = useState<MockMix>('mixed');
+  const [mix, setMix] = useState<MockMix>('all');
 
   useEffect(() => {
     if (!running) return;
@@ -55,7 +54,7 @@ export function MockPage() {
   if (!session) {
     return (
       <div className="space-y-3">
-        <PageHeader title="🎤 Mock interview" sub={`${Math.round(ROLE_SHARE * 100)}% of questions come from your role module (System Integration), ${100 - Math.round(ROLE_SHARE * 100)}% from the other modules + HR. Answer OUT LOUD (2 minutes each), then reveal the model answer and rate yourself honestly.`} />
+        <PageHeader title="⏱️ Timed practice" sub="Random questions from all modules. Answer OUT LOUD (2 minutes each), then reveal the model answer and rate yourself honestly." />
         <Card className="space-y-4">
           <div>
             <div className="mb-1.5 text-[13px] font-semibold">Number of questions</div>
@@ -68,14 +67,14 @@ export function MockPage() {
           <div>
             <div className="mb-1.5 text-[13px] font-semibold">Question mix</div>
             <div className="grid grid-cols-3 gap-2">
-              {([['mixed', 'Real panel mix'], ['technical', 'Technical only'], ['hr', 'HR only']] as const).map(([k, l]) => (
+              {([['all', 'Mixed'], ['technical', 'Technical only'], ['scenario', 'Scenarios only']] as const).map(([k, l]) => (
                 <button type="button" key={k} onClick={() => setMix(k)} className={`rounded-xl px-1 py-2 text-[12.5px] font-bold ${mix === k ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`}>{l}</button>
               ))}
             </div>
           </div>
-          <Btn onClick={start} className="w-full !py-3.5 text-[16px]">Start mock interview ▶</Btn>
+          <Btn onClick={start} className="w-full !py-3.5 text-[16px]">Start practice ▶</Btn>
           <ul className="space-y-1 text-[13px] text-slate-600 dark:text-slate-400">
-            <li>• Sit up straight, look at the screen like it is the panel.</li>
+            <li>• Explain as if you are teaching a colleague.</li>
             <li>• Structure: <strong>definition → how it works → bank example</strong>.</li>
             <li>• If you don't know: say what you <em>do</em> know and how you would find out.</li>
           </ul>
@@ -90,11 +89,11 @@ export function MockPage() {
     const weak = session.filter((x) => (scores[x.key] ?? 0) <= 2);
     return (
       <div className="space-y-3">
-        <PageHeader title="🎤 Mock interview finished" />
+        <PageHeader title="⏱️ Practice finished" />
         <Card className="text-center">
           <div className="text-5xl font-black text-indigo-600 dark:text-indigo-400">{avg.toFixed(1)}<span className="text-2xl">/5</span></div>
           <p className="mt-1 text-[14px]">Average self-rating over {vals.length} questions</p>
-          <Btn onClick={() => setSession(null)} className="mt-4">↺ New mock interview</Btn>
+          <Btn onClick={() => setSession(null)} className="mt-4">↺ New practice round</Btn>
         </Card>
         {weak.length > 0 && (
           <Card>

@@ -44,7 +44,7 @@ export function AnswerBlock({ qa, k }: { qa: InterviewQA; k: string }) {
           )}
           {showModel && (
             <div className="rounded-xl bg-slate-50 p-3 text-[14.5px] leading-relaxed dark:bg-slate-800/60">
-              <div className="mb-1 text-[11px] font-bold tracking-wide text-slate-500 uppercase">{qa.type === 'hr' ? 'Template — edit with your details' : 'Model answer'}</div>
+              <div className="mb-1 text-[11px] font-bold tracking-wide text-slate-500 uppercase">Model answer</div>
               <Md text={qa.answer} />
             </div>
           )}

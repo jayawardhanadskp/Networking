@@ -4,7 +4,7 @@ import { Link } from '../lib/router';
 import { PageHeader } from '../components/ui';
 
 interface Entry {
-  type: 'Lesson' | 'Quiz' | 'Flashcard' | 'Interview';
+  type: 'Lesson' | 'Quiz' | 'Flashcard' | 'Q&A';
   icon: string;
   title: string;
   text: string;
@@ -37,7 +37,7 @@ function buildIndex(): Entry[] {
     });
     m.quiz.forEach((q) => out.push({ type: 'Quiz', icon: '📝', title: q.q, module: mod, link: `/m/${m.id}/quiz`, text: strip(`${q.options[q.answer]} ${q.explain}`) }));
     m.flashcards.forEach((c) => out.push({ type: 'Flashcard', icon: '🃏', title: c.front, module: mod, link: `/m/${m.id}/cards`, text: strip(c.back) }));
-    m.interview.forEach((q) => out.push({ type: 'Interview', icon: '💬', title: q.q, module: mod, link: `/interview?m=${m.id}`, text: strip(q.answer) }));
+    m.interview.forEach((q) => out.push({ type: 'Q&A', icon: '💬', title: q.q, module: mod, link: `/interview?m=${m.id}`, text: strip(q.answer) }));
   }
   return out;
 }
@@ -78,7 +78,7 @@ export function SearchPage({ initial }: { initial: string }) {
 
   return (
     <div className="space-y-3">
-      <PageHeader title="🔍 Search" sub="Search lessons, quiz questions, flashcards and interview answers." />
+      <PageHeader title="🔍 Search" sub="Search lessons, quiz questions, flashcards and Q&A answers." />
       <input
         autoFocus
         value={q}

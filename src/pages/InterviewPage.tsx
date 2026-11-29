@@ -6,7 +6,7 @@ import { inline } from '../components/Md';
 import { AnswerBlock } from '../components/AnswerBlock';
 import { Empty, LinkBtn, PageHeader } from '../components/ui';
 
-const typeLabel: Record<InterviewQA['type'], string> = { technical: '🔧 Technical', scenario: '🧩 Scenario', hr: '🙋 HR / personal' };
+const typeLabel: Record<InterviewQA['type'], string> = { technical: '🔧 Technical', scenario: '🧩 Scenario' };
 
 export function InterviewPage({ initialModule }: { initialModule: string }) {
   const { p } = useProgress();
@@ -25,9 +25,9 @@ export function InterviewPage({ initialModule }: { initialModule: string }) {
   return (
     <div className="space-y-3">
       <PageHeader
-        title="💬 Interview Q&A bank"
+        title="💬 Q&A bank"
         sub="Try to answer out loud first. Then open the model answer."
-        right={<LinkBtn to="/mock" variant="soft" className="!px-3 !py-2 text-[12.5px]">🎤 Mock</LinkBtn>}
+        right={<LinkBtn to="/mock" variant="soft" className="!px-3 !py-2 text-[12.5px]">⏱️ Timed</LinkBtn>}
       />
       <div className="flex flex-wrap gap-2 text-[13px]">
         <select value={mod} onChange={(e) => setMod(e.target.value)} className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 dark:border-slate-600 dark:bg-slate-900">
@@ -35,7 +35,7 @@ export function InterviewPage({ initialModule }: { initialModule: string }) {
           {modules.filter((m) => m.interview.length).map((m) => <option key={m.id} value={m.id}>{m.emoji} {m.title} ({m.interview.length})</option>)}
         </select>
         <div className="flex gap-1">
-          {(['all', 'technical', 'scenario', 'hr'] as const).map((t) => (
+          {(['all', 'technical', 'scenario'] as const).map((t) => (
             <button type="button" key={t} onClick={() => setType(t)} className={`rounded-full px-2.5 py-1 text-[12px] font-semibold ${type === t ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`}>
               {t === 'all' ? 'All' : typeLabel[t].split(' ')[0] + ' ' + t}
             </button>
